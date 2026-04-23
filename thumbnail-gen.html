@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0D1B2E; }
+
+  /* 배경 레이어 */
+  .bg {
+    position: absolute; inset: 0;
+    background: #0D1B2E;
+    overflow: hidden;
+  }
+  /* 대각선 분할 accent */
+  .bg::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 460px; height: 100%;
+    background: linear-gradient(135deg, #112240 0%, #17395A 100%);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  /* 상단 amber 라인 */
+  .bg::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, #E08B3B 0%, #F5A742 40%, transparent 100%);
+  }
+  /* 원형 장식 */
+  .circle-1 {
+    position: absolute;
+    width: 320px; height: 320px; border-radius: 50%;
+    border: 1px solid rgba(224,139,59,0.15);
+    top: -80px; left: -80px;
+  }
+  .circle-2 {
+    position: absolute;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    bottom: 40px; left: 200px;
+  }
+  .circle-3 {
+    position: absolute;
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+    top: 50%; right: -100px;
+    transform: translateY(-50%);
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    width: 1200px; height: 630px;
+    display: flex; flex-direction: column;
+    padding: 52px 64px 48px;
+    justify-content: space-between;
+  }
+
+  /* 상단 */
+  .top-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .label-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(224,139,59,0.4);
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: #E08B3B; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .dot-amber {
+    width: 6px; height: 6px; border-radius: 50%; background: #E08B3B;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .date-top {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px; color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  /* 중앙 타이틀 */
+  .center {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 640px;
+  }
+  .chapter-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .main-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 44px; font-weight: 900;
+    color: #fff;
+    line-height: 1.2; letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .main-title em {
+    font-style: normal;
+    color: #F5A742;
+  }
+  .sub-line {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px; color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+  .sub-line strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+
+  /* 우측 날짜 카드 */
+  .date-cards {
+    position: absolute;
+    right: 64px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .date-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 20px;
+    width: 200px;
+    backdrop-filter: blur(4px);
+  }
+  .date-card.danger {
+    background: rgba(224,139,59,0.12);
+    border-color: rgba(224,139,59,0.3);
+  }
+  .date-card-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.4);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .date-card-value {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px; font-weight: 700; color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .date-card.danger .date-card-value { color: #F5A742; }
+  .date-card-sub {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+
+  /* 하단 */
+  .bottom-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .stat-row {
+    display: flex; gap: 0;
+  }
+  .stat-item {
+    padding: 0 24px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px; font-weight: 700; color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .stat-num.amber { color: #F5A742; }
+  .stat-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+  .url-line {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="circle-1"></div>
+  <div class="circle-2"></div>
+  <div class="circle-3"></div>
+</div>
+
+<div class="container">
+  <div class="top-row">
+    <div class="label-pill">
+      <div class="dot-amber"></div>
+      안전보건공시제도 대응 · 종합보고서
+    </div>
+    <div class="date-top">㈜아성다이소 안전보건팀 · 2026.04</div>
+  </div>
+
+  <div class="center">
+    <div class="chapter-label">Safety Disclosure Compliance Report</div>
+    <div class="main-title">
+      안전을 말하는 시대에서,<br/>
+      <em>안전을 증명하는 시대로.</em>
+    </div>
+    <div class="sub-line">
+      산안법 제10조의2 신설 — <strong>500인 이상 기업 1단계 시행 대상</strong><br/>
+      '26년 하반기가 곧 첫 공시자료 수집 기간입니다.
+    </div>
+  </div>
+
+  <!-- 우측 날짜 카드 -->
+  <div class="date-cards">
+    <div class="date-card">
+      <div class="date-card-label">1단계 시행일</div>
+      <div class="date-card-value">2026.08.01</div>
+      <div class="date-card-sub">산안법 제10조의2</div>
+    </div>
+    <div class="date-card">
+      <div class="date-card-label">최초 공시</div>
+      <div class="date-card-value">2027.04</div>
+      <div class="date-card-sub">'26년 실적 제출</div>
+    </div>
+    <div class="date-card danger">
+      <div class="date-card-label">위반 시 과태료</div>
+      <div class="date-card-value">최대 1,000만원</div>
+      <div class="date-card-sub">제175조 제4항</div>
+    </div>
+  </div>
+
+  <div class="bottom-row">
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-num">6대</div>
+        <div class="stat-label">공시 항목</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500인</div>
+        <div class="stat-label">이상 기업 대상</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num amber">D-100</div>
+        <div class="stat-label">시행 준비 기간</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7개</div>
+        <div class="stat-label">준비 섹션</div>
+      </div>
+    </div>
+    <div class="url-line">gerrardbak08.github.io/anbo-gongsi-report</div>
+  </div>
+</div>
+</body>
+</html>
